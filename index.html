@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon Madrid</title>
+<meta name="claude:search" content="Un guide de Madrid pour téléphone, entre beau guide de voyage et appli : une couverture illustrée de la Gran Vía, des chapitres (tapas, dîner, brunch, sur le pouce, un verre, sortir, sucré, dormir) présentés en vignettes photo, une fiche détaillée par adresse avec un bouton d'itinéraire, et une carte de toutes les adresses. Style doux et lumineux, couleurs pastel, titres à empattements arrondis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf8f4;--ink:#0f1d3a;--soft:#5c6478;--line:#e6e2dc;--blue:#7a1f2e;--bord:#7a1f2e;--blush:#f3e1e4;--butter:#f3eee4;--sky:#e2eaf6;--mint:#e4ecef;--peach:#efe4e2;--lilac:#e6e7f2;--night:#0b1c3a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;margin:0;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:600px;margin:0 auto}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{max-width:600px;margin:0 auto;background:#0b1c3a;border-radius:0 0 36px 36px;overflow:hidden;padding-top:env(safe-area-inset-top)}
+.cimg{display:block;width:100%;aspect-ratio:864/1152;max-height:54vh;object-fit:cover;object-position:50% 80%;-webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent);mask-image:linear-gradient(to bottom,#000 86%,transparent)}
+.ctext{padding:6px 20px 30px;background:#0b1c3a;color:#fff8ee;margin-top:-1px}
+.cover h1{font-size:clamp(64px,20vw,104px);line-height:.9}
+.cover .meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:15px;opacity:.85}
+</style>
+<header class="cover">
+<img class="cimg" src="photos/cover-bleu.jpg" alt="Illustration bleue et blanche de la Gran Vía avec l’immeuble Metrópolis et sa statue ailée">
+<div class="ctext"><h1>Madrid</h1><div class="meta"><span id="count"></span><span>par @helaine</span></div></div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:rgba(255,250,246,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-top:10px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 20px 0}
+.bar b{font-family:'DM Serif Display',serif;font-weight:400;font-size:24px}
+.seg{display:flex;background:#f1ebe4;border-radius:99px;padding:4px;gap:2px}
+.seg button{height:42px;padding:0 14px;border-radius:99px;font-weight:600;font-size:15px;color:var(--soft);white-space:nowrap}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(15,29,58,.12)}
+.mapbtn{height:42px;padding:0 14px;flex:none;border-radius:99px;background:var(--bord);color:#fff;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.mapbtn svg{width:18px;height:18px}
+.tabs .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 20px 12px;scroll-padding:0 20px}
+.tabs .row::-webkit-scrollbar{display:none}
+.tabs .row a{flex:none;height:44px;display:flex;align-items:center;padding:0 16px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:500;font-size:15px;transition:background .2s,color .2s}
+.tabs .row a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+</style>
+<style>
+.spill{display:flex;align-items:center;gap:10px;margin:16px 20px 0;height:50px;padding:0 16px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--soft);font-size:15px;width:calc(100% - 40px);max-width:560px;text-align:left;box-shadow:0 2px 10px rgba(15,29,58,.06)}
+@media(min-width:640px){.spill{margin-left:auto;margin-right:auto}}
+.spill svg,.srch svg,.sin svg{width:20px;height:20px;flex:none;color:var(--ink)}
+.row .srch{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.so{position:fixed;inset:0;z-index:11;background:var(--bg);display:flex;flex-direction:column}
+.so[hidden]{display:none}
+.sbar{display:flex;gap:10px;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;border-bottom:1px solid var(--line)}
+.sin{flex:1;display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-radius:14px;background:#fff;border:1.5px solid var(--ink)}
+.sin input{flex:1;min-width:0;border:0;outline:0;background:none;font:16px 'DM Sans',sans-serif;color:var(--ink)}
+.sbar>button{height:44px;padding:0 6px;font-weight:600;color:var(--bord)}
+.sbody{flex:1;overflow-y:auto;padding:14px 16px calc(env(safe-area-inset-bottom) + 24px)}
+.sbody h3{font:600 13px 'DM Sans',sans-serif;color:var(--soft);margin:4px 0 10px}
+.ssug{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ssug button{height:40px;padding:0 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:500}
+.sr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px;border-radius:16px;margin-bottom:6px;background:#fff}
+.sr img,.sr .mi{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--c)}
+.sr b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:18px;line-height:1.2}
+.sr small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.sempty{color:var(--soft);font-size:15px;line-height:1.5}
+</style>
+<button class="spill" id="spill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Tapas, bravas, rooftop, churros…</button>
+<div class="so" id="so" hidden role="dialog" aria-modal="true" aria-label="Rechercher">
+  <div class="sbar"><label class="sin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" placeholder="Tapas, bravas, rooftop, churros…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher une adresse, un plat, une envie"></label><button id="sclose">Fermer</button></div>
+  <div class="sbody"><div id="sidle"><h3>Idées de recherche</h3><div class="ssug" id="ssug"></div></div><h3 id="scount" hidden></h3><div id="sres"></div></div>
+</div>
+<nav class="tabs" aria-label="Chapitres"><div class="wrap"><div class="bar"><div class="seg" role="group" aria-label="Choisir une page"><button data-pg="decouvrir">Découvrir</button><button data-pg="manger">Manger &amp; sortir</button></div><button class="mapbtn" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Carte</button></div><div class="row" id="tabs"></div></div></nav>
+
+<style>
+.chap{padding:34px 20px 6px}
+.chap>header{padding:0 0 16px}
+.chap h2{font-size:clamp(34px,9.5vw,44px)}
+.chap>header p{margin:8px 0 0;color:var(--soft);max-width:28em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;align-items:start}
+@media(min-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:519px){.grid>.tile:last-child:nth-child(odd){grid-column:1/-1}.grid>.tile:last-child:nth-child(odd) .ph{aspect-ratio:2/1}}
+.tile{display:block;width:100%}
+.ph{position:relative;overflow:hidden;background:var(--c,var(--blush))}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .ill{position:absolute;inset:0;margin:auto;width:46%;height:46%}
+.tile .ph{aspect-ratio:1/1;border-radius:22px;transition:transform .2s}
+.open:active .ph{transform:scale(.97)}
+.tile b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:16px;line-height:1.25;margin:10px 0 0}
+.tile small{display:block;color:var(--soft);font-size:14px;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile{position:relative}
+.open{display:flex;flex-direction:column;align-items:stretch;text-align:left;width:100%}
+.heart{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 2px 8px rgba(15,29,58,.15)}
+.heart svg,.envbtn svg,.envtab svg{width:20px;height:20px;fill:none;stroke:#0f1d3a;stroke-width:2;stroke-linejoin:round}
+.heart.on svg,.envbtn.on svg{fill:#7a1f2e;stroke:#7a1f2e}
+.envtab{gap:6px}.envtab svg{width:16px;height:16px;stroke:currentColor}
+.envbtn.on{background:#ffe3ea}
+#envies .empty{grid-column:1/-1;margin:0;background:#fff;border:1px dashed var(--line);border-radius:18px;padding:18px;color:var(--soft)}
+#envies>header p:empty{display:none}
+.fav.tip{background:#e2eaf6}.fav.tip b{color:#2f55b8}
+.foot{text-align:center;color:var(--soft);font-size:14px;padding:30px 20px 60px}
+</style>
+<main class="wrap"><div id="chapters"></div><section class="chap" id="envies"><header><h2>Mes envies</h2><p id="envCount"></p></header><div class="grid" id="envGrid"></div></section></main>
+<p class="foot">Guide personnel, mis à jour en décembre 2026. Vérifiez les horaires avant de vous déplacer.</p>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:12;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,29,58,.35)}
+.place{position:relative;background:#fff;border-radius:30px 30px 0 0;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom);animation:up .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.place .ph{aspect-ratio:4/3}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal .ph{flex:0 0 100%;scroll-snap-align:start}
+.gdots{display:flex;gap:6px;justify-content:center;margin-top:-26px;position:relative;z-index:1;height:20px}
+.gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+.gdots i.on{background:#fff}
+.close{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.close svg{width:18px;height:18px}
+.pb{padding:20px 20px 26px}
+.pb h3{font-size:28px}
+.where{color:var(--soft);font-size:15px;margin-top:4px}
+.pb p{margin:12px 0 0}
+.pb .more{color:var(--soft)}
+.music{display:flex;gap:12px;align-items:flex-start;margin-top:14px;background:var(--lilac);border-radius:16px;padding:12px 14px;font-size:16px}
+.music svg{flex:none;width:22px;height:22px;color:#6a4bd6;margin-top:2px}
+.music b{display:block;font-size:13px;font-weight:600;color:#5a3fc0}
+.fav{margin-top:16px;background:#f3e1e4;border-radius:18px;padding:14px 16px;font-family:'DM Serif Display',serif;font-size:18px;line-height:1.4}
+.fav b{display:block;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:#7a1f2e;margin-bottom:4px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.go{flex:1 1 140px;height:50px;border-radius:16px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px}
+.go.alt{background:#f3e1e4;color:var(--bord)}
+.go svg{width:20px;height:20px}
+.see{flex:none;height:50px;padding:0 16px;border-radius:16px;background:var(--bg);display:flex;align-items:center;gap:6px;font-weight:500;font-size:15px}
+.see svg{width:18px;height:18px}
+</style>
+<style>
+@keyframes fadeIn{from{opacity:0}}@keyframes fadeOut{to{opacity:0}}
+@keyframes downOut{to{transform:translateY(100%)}}
+@keyframes liftIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes slOut{to{transform:translateX(-100%)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+.sheet{animation:fadeIn .24s ease-out}
+.sheet.out{animation:fadeOut .24s ease-in forwards}
+.sheet.out .place{animation:downOut .24s cubic-bezier(.4,0,1,1) forwards}
+.mapov:not([hidden]){animation:liftIn .3s cubic-bezier(.2,.8,.2,1)}
+.mapov.out,.so.out{animation:fadeOut .2s ease-in forwards}
+.so:not([hidden]){animation:liftIn .26s cubic-bezier(.2,.8,.2,1)}
+.mdr:not([hidden]){animation:fadeIn .2s ease-out}
+.mdr.out{animation:fadeOut .2s ease-in forwards}.mdr.out nav{animation:slOut .2s cubic-bezier(.4,0,1,1) forwards}
+#chapters.sw{animation:liftIn .3s cubic-bezier(.2,.8,.2,1)}
+.tile .open,.go,.mapbtn,.spill,.row a,.row .srch,.mcard,.sr,.ssug button,.mchips button,.mcat,.mtools button,.seg button,.heart{transition:transform .16s ease,background-color .2s,color .2s,box-shadow .2s,border-color .2s}
+.tile .open:active{transform:scale(.97)}
+.go:active,.mapbtn:active,.spill:active,.row a:active,.row .srch:active,.sr:active,.ssug button:active,.mchips button:active,.mcat:active,.mtools button:active,.heart:active{transform:scale(.94)}
+.heart.pop svg,.envbtn.pop svg{animation:pop .32s ease}
+.place{will-change:transform}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Fiche adresse"></div>
+
+<style>
+.mapov{position:fixed;inset:0;z-index:10;background:#eef2f8;overflow:hidden}
+.mapov header{position:absolute;top:0;left:0;right:0;z-index:3;padding:calc(env(safe-area-inset-top) + 10px) 0 10px;background:linear-gradient(#fbf8f4 72%,rgba(251,248,244,0))}
+.mapov .mh{display:flex;align-items:center;justify-content:space-between;padding:0 16px 8px}
+.mapov h2{font-size:26px}
+.mchips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 6px;scrollbar-width:none}
+.mchips::-webkit-scrollbar{display:none}
+.mchips button{flex:none;height:40px;padding:0 14px;border-radius:99px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500;color:var(--ink)}
+.mchips svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.mchips button i{width:9px;height:9px;border-radius:50%;background:var(--d)}
+.mchips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mstage{position:absolute;inset:0;touch-action:none}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pins{position:absolute;inset:0;pointer-events:none}
+.mpin{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid var(--c);outline:2px solid #fff;background:var(--c) center/cover no-repeat;box-shadow:0 2px 8px rgba(15,29,58,.35);pointer-events:auto;cursor:pointer;transition:width .2s,height .2s,margin .2s,border-color .2s}
+.mpin.on{width:62px;height:62px;margin:-31px 0 0 -31px;border-width:4px;z-index:2}
+.mpin.dim{opacity:.0;pointer-events:none}
+.mpin b{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);white-space:nowrap;background:var(--c);color:#fff;font:600 12px/1 'DM Sans',sans-serif;padding:6px 9px;border-radius:99px;display:none}
+.mpin.on b{display:block}
+.mtools{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 124px);z-index:3;display:flex;flex-direction:column;gap:8px}
+.mtools button{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(15,29,58,.18);display:grid;place-items:center;font-size:22px;color:var(--ink)}
+.mtools svg{width:20px;height:20px}
+.mcat{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 124px);z-index:3;height:44px;padding:0 16px;border-radius:99px;background:#fff;box-shadow:0 2px 10px rgba(15,29,58,.18);display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ink)}
+.mcat svg{width:18px;height:18px}
+.mcat span{display:flex;gap:3px}.mcat span i{width:8px;height:8px;border-radius:50%}
+.mdr{position:absolute;inset:0;z-index:4;background:rgba(15,29,58,.3);display:flex;justify-content:flex-start}
+.mdr[hidden]{display:none}
+.mdr nav{width:min(78vw,300px);height:100%;background:var(--bg);padding:calc(env(safe-area-inset-top) + 18px) 14px 20px;overflow-y:auto;box-shadow:8px 0 30px rgba(15,29,58,.2);animation:sl .22s ease-out}
+@keyframes sl{from{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.mdr nav{animation:none}}
+.mdr h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:24px;margin:0 6px 12px}
+.mdr button{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:14px;font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.mdr button i{width:14px;height:14px;border-radius:50%;background:var(--d);flex:none;box-shadow:0 0 0 3px #fff}
+.mdr button em{margin-left:auto;font-style:normal;color:var(--soft);font-size:14px}
+.mdr button[aria-pressed=true]{background:#fff;font-weight:700;box-shadow:0 1px 6px rgba(15,29,58,.1)}
+.mrail{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px calc(env(safe-area-inset-bottom) + 14px);scrollbar-width:none}
+.mrail::-webkit-scrollbar{display:none}
+.mcard{flex:0 0 min(84vw,340px);scroll-snap-align:center;background:#fff;border-radius:20px;padding:10px;display:flex;gap:12px;box-shadow:0 8px 28px rgba(15,29,58,.18);border:2px solid transparent}
+.mcard.on{border-color:var(--d)}
+.mcard em{font-style:normal;font-size:12px;font-weight:600;color:var(--d);display:flex;align-items:center;gap:5px}.mcard em:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--d)}
+.mcard img,.mcard .mi{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none;background:var(--c)}
+.mcard div{min-width:0;flex:1;display:flex;flex-direction:column}
+.mcard b{font-family:'DM Serif Display',serif;font-weight:400;font-size:19px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard small{color:var(--soft);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard .ma{display:flex;flex-direction:row;gap:8px;margin-top:auto}
+.mcard .ma a,.mcard .ma button{height:40px;border-radius:12px;padding:0 12px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.mcard .ma a{background:var(--bord);color:#fff}.mcard .ma a svg{width:16px;height:16px}
+.mcard .ma button{background:var(--bg);color:var(--ink)}
+</style>
+<div class="mapov" id="mapov" hidden role="dialog" aria-modal="true" aria-label="Carte des adresses">
+  <div class="mstage" id="mstage"><svg id="map" aria-hidden="true"></svg><div id="pins"></div></div>
+  <header><div class="mh"><h2>La carte</h2><button class="close" id="close" aria-label="Revenir au guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="mchips" id="mchips" role="group" aria-label="Filtrer la carte"></div></header>
+  <div class="mtools" id="mtools"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button><button id="zfit" aria-label="Voir toutes les adresses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <button class="mcat" id="mcat" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>Catégories<span id="mcdots"></span></button>
+  <div class="mdr" id="mdr" hidden><nav aria-label="Catégories de la carte"><h3>Catégories</h3><div id="mdlist"></div></nav></div>
+  <div class="mrail" id="mrail" aria-label="Adresses sur la carte"></div>
+</div>
+
+<script>
+{
+const CATS=[
+ {id:'voir',name:'À voir',title:'À voir et à faire',c:'#e3ecff',dot:'#2f6bd8',intro:'Musées, balades et quelques bons plans pour découvrir la ville autrement.'},
+ {id:'tapas',name:'Tapas',title:'Tapas et tabernas',c:'var(--blush)',dot:'#8f1d2c',intro:'Le Madrid du comptoir : on commande au bar, on picore, et on passe au suivant.'},
+ {id:'table',name:'Restos',title:'Restaurants',c:'var(--sky)',dot:'#d9822b',intro:'Cuisine espagnole, méditerranéenne ou healthy, pour un vrai repas comme pour un en-cas.'},
+ {id:'pizza',name:'Italien',title:'Italien',c:'var(--peach)',dot:'#c9452f',intro:'Pizzas napolitaines et focaccias.'},
+ {id:'brunch',name:'Brunch',title:'Brunch',c:'var(--butter)',dot:'#e0b43a',intro:'Pour les matins qui commencent tard.'},
+ {id:'verre',name:'Un verre',title:'Prendre un verre',c:'var(--mint)',dot:'#2a9d9a',intro:'Rooftops, bars à cocktails et vins naturels.'},
+ {id:'plein',name:'Plein air',title:'Places et parcs',c:'#e4ecef',dot:'#3f8f5a',intro:'Pour un verre en terrasse, un café au soleil ou une balade.'},
+ {id:'sortir',name:'Sortir',title:'Sortir le soir',c:'var(--lilac)',dot:'#6a4bc4',intro:'Clubs, théâtres devenus discothèques et karaoké, pour finir la nuit.'},
+ {id:'sucre',name:'Sucré',title:'Une pause sucrée',c:'var(--blush)',dot:'#e57fa1',intro:'Churros, cheesecake, glaces : de quoi tenir jusqu’au dîner.'},
+ {id:'shop',name:'Shopping & beauté',title:'Shopping et beauté',c:'#f3e1e4',dot:'#c2408a',intro:'Les petites adresses pratiques pour se faire plaisir.'},
+];
+/* [catégories, nom, quartier/adresse, lat, lng, phrase courte, phrase détail, médias, autres adresses] */
+const RAW=[
+ [['voir','plein'],'Parque del Retiro','Retiro, entrée par la Puerta de Alcalá',40.4153,-3.6845,'Le grand parc du centre : pique-nique, lecture sur l’herbe, balade.','Faites le tour du grand étang et du Palacio de Cristal, puis posez-vous sur une pelouse au soleil.','retiro:1'],
+ [['voir'],'Museo Reina Sofía','Atocha',40.4080,-3.6945,'L’art moderne espagnol, avec le Guernica de Picasso.','Les collections de Dalí, Miró et Picasso valent le détour ; le bâtiment et son patio sont superbes.',''],
+ [['voir'],'Museo del Prado','Paseo del Prado',40.4138,-3.6921,'Le grand musée classique de Madrid, de Velázquez à Goya.','Surtout des tableaux anciens : honnêtement, pas mon gros coup de cœur. Le bâtiment vaut le coup d’œil, mais le Reina Sofía me parle bien plus.',''],
+ [['voir'],'Espacio Fundación Telefónica','Gran Vía 28',40.4202,-3.7018,'Des expositions sur l’art et la technologie, en pleine Gran Vía.','Programmation qui change régulièrement : jetez un œil en passant, dans l’immeuble historique de la Telefónica. Le saviez-vous ? C’est ce bâtiment qui sert de cadre à la série Netflix Las chicas del cable (Les Demoiselles du téléphone), et l’idée de la série est née d’une expo de la Fundación Telefónica sur les standardistes.',''],
+ [['voir'],'L’architecture de la Gran Vía','De Plaza de España à Alcalá',40.4200,-3.7030,'Levez les yeux : Metrópolis, Telefónica, Capitol…','Parcourez l’avenue à pied de la Plaza de España jusqu’au Metrópolis, idéalement en fin de journée quand les façades s’illuminent.','riu:1'],
+ [['voir'],'Doña Manolita, la loterie','Sol, calle del Carmen 22',40.4185,-3.7046,'La file d’attente la plus célèbre de Madrid.','C’est un bureau de loterie ouvert en 1904 par Manuela de Pablo, « Doña Manolita ». Il a vendu un nombre record de billets gagnants du Gordo, le gros lot de la loterie de Noël tirée chaque 22 décembre, et les Espagnols sont persuadés qu’il porte chance. Résultat : des files interminables dès l’été et surtout avant Noël, avec des gens venus de toute l’Espagne pour acheter leur billet ici. Il est calle del Carmen depuis 2011, après 80 ans sur la Gran Vía.',''],
+ [['voir'],'Mercado de San Miguel','Sol, près de la Plaza Mayor',40.4154,-3.7090,'Le marché couvert en verre et fer forgé, pour s’y balader et boire un verre.','Très touristique pour manger : préférez-y un vermouth en passant, et allez manger au marché de La Latina.',''],
+ [['voir'],'Mercado de la Cebada','La Latina',40.4110,-3.7100,'Le marché de quartier de La Latina, mon conseil pour manger.','Stands de produits frais et petits bars à l’intérieur, plus authentique et moins cher que San Miguel.',''],
+ [['voir','shop'],'El Rastro','La Latina, Ribera de Curtidores',40.4082,-3.7075,'Le grand marché aux puces du dimanche.','Allez-y très tôt, avant la foule, puis enchaînez sur une caña et des tapas à La Latina. Côté shopping : plein de vêtements et de bijoux à petits prix.',''],
+ [['voir'],'Palacio Real','Plaza de Oriente',40.4180,-3.7143,'Le palais royal, à voir dedans comme dehors.','On peut visiter l’intérieur, mais mon conseil : venez au coucher du soleil, passez par la Plaza de Oriente puis les jardins de Sabatini, la lumière sur la façade est magnifique.',''],
+ [['voir'],'Stade Santiago Bernabéu','Chamartín, Paseo de la Castellana',40.4531,-3.6883,'Se balader autour du stade du Real Madrid.','Le stade rénové et sa façade métallique valent la balade le long de la Castellana, même sans match.',''],
+ [['shop'],'Mulaya et Ameè','Plusieurs boutiques dans Madrid',null,null,'Mode femme espagnole, tendance et abordable.','Deux marques espagnoles que j’aime beaucoup pour s’habiller sans se ruiner. Ameè est la petite sœur de Mulaya, on trouve souvent les deux dans les mêmes boutiques, et il y en a partout dans Madrid.',''],
+ [['shop'],'Petits magasins de chaussures','Un peu partout dans le centre',null,null,'Des chaussures pas chères du tout, à chaque coin de rue.','Madrid est pleine de petits magasins de chaussures à tout petits prix : n’hésitez pas à vous y arrêter, on y fait souvent de très bonnes affaires.',''],
+ [['shop'],'Malasaña : pop-ups et friperies','Malasaña, calle Velarde',40.4266,-3.7027,'Le quartier des boutiques éphémères, des friperies et des petites marques.','Baladez-vous dans Malasaña, il y a des pop-ups et des créateurs partout. La calle Velarde concentre les friperies, comme La Mona Checa ou Magpie.',''],
+ [['shop'],'Primor','Sol, calle Preciados 9',40.4178,-3.7047,'Maquillage, parfums et parapharmacie à petits prix.','Il y en a plusieurs dans la ville, mais les plus grands sont vers Sol : celui de la calle Preciados 9 est le plus grand de l’enseigne, et un autre fait l’angle avec la Puerta del Sol. Parfait pour faire le plein de maquillage, de skincare et de parfums.',''],
+ [['shop'],'Hello Nails','Plusieurs salons dans Madrid',null,null,'Se faire les ongles pour pas cher.','Il y a des salons dans presque tous les quartiers ; il suffit de réserver sur leur application.',''],
+ [['tapas'],'Bodegas El Maño','Malasaña, calle de la Palma 64',40.4272,-3.7091,'Bodega de quartier aux murs carrelés, vermouth à la pression.','Commandez le salmorejo, les calamars et les torreznos croustillants : parfait pour l’apéritif du week-end.','el-mano:3'],
+ [['tapas'],'Casa Macareno','Malasaña, calle San Vicente Ferrer 44',40.4265,-3.7052,'Taverne madrilène aux azulejos, l’une des adresses préférées de Rosalía.','Cuisine castiza généreuse à partager au comptoir ou en salle ; réservez pour le soir.','casa-macareno:1'],
+ [['tapas'],'Pez Tortilla','Malasaña, deux adresses',40.4246,-3.7070,'Tortillas coulantes et bières artisanales, aussi à emporter.','Deux adresses à Malasaña, à quelques rues l’une de l’autre. La tortilla se commande en pincho, avec une boîte de croquetas si l’on a faim.','pez-tortilla:3',[['2e adresse',40.4236,-3.7050]]],
+ [['tapas'],'Casa Dani','Salamanca, Mercado de la Paz',40.4279,-3.6845,'La tortilla la plus célèbre de Madrid, au cœur du marché de la Paz.','Venez hors des heures de pointe : la file avance vite et la part se mange sur place.','casa-dani:1'],
+ [['tapas'],'Lamiak','La Latina, Cava Baja',40.4121,-3.7094,'Pintxos généreux sur la rue des bars de La Latina.','Poulpe sur purée, chèvre caramélisé, croquetas : le bon point de départ d’une soirée tapas.','lamiak:2'],
+ [['table'],'Saona Chamberí','Chamberí',40.4317,-3.7040,'Cuisine méditerranéenne dans une belle salle, à prix doux.','Une valeur sûre pour dîner entre amis ; pensez à réserver le week-end.','saona:2'],
+ [['table'],'Ochenta Grados','Cuatro Caminos',40.4488,-3.6950,'Petites assiettes créatives à partager.','Le principe : plusieurs mini-plats par personne, commandés au fil du repas.','ochenta-grados:2'],
+ [['table'],'El Viajero','La Latina, Plaza de la Cebada',40.4117,-3.7093,'Terrasse et toit-terrasse au-dessus de la Plaza de la Cebada.','Burrata, patatas bravas et salades à partager, idéal après une balade dans La Latina.','el-viajero:2'],
+ [['table'],'La Mi Venta','Plaza de la Marina Española',40.4207,-3.7139,'Cuisine espagnole classique dans une salle voûtée.','Le plus beau, c’est à l’intérieur : on mange sous une voûte en brique, un peu comme dans une cave. Une adresse tranquille près du Palais royal.','la-mi-venta:1'],
+ [['table'],'Tres Libras','Centro, calle de Segovia 13',40.4141,-3.7090,'Paella et riz au four, près de la Plaza Mayor.','Prenez une paella pour la table : la croûte dorée au fond de la poêle est la meilleure partie.','tres-libras:1'],
+ [['brunch'],'Billy Brunch','Malasaña, métro Tribunal',40.4267,-3.7010,'Brunch servi toute la journée.','Avocado toast, œufs pochés et latte servi dans de grandes tasses jaunes.','billy-brunch:2'],
+ [['brunch'],'Brunchit','Noviciado',40.4261,-3.7095,'Assiettes colorées et vaisselle rose.','Tartines d’avocat, pancakes et açaí bowls ; comptez un peu d’attente le week-end.','brunchit:2'],
+ [['brunch','verre'],'Ojalá','Malasaña, calle San Andrés',40.4260,-3.7042,'Bar de plage en plein Malasaña, sable au sous-sol.','Brunch très prisé le week-end ; le soir, l’endroit devient un bar à cocktails.','ojala:1'],
+ [['pizza'],'NAP','Malasaña',40.4259,-3.7082,'Pizza napolitaine cuite au feu de bois.','Pâte moelleuse et produits italiens, pour un dîner rapide à Malasaña.','nap:1'],
+ [['pizza'],'Oven Mozzarella','Plusieurs adresses, dont Fuencarral',40.4251,-3.7003,'Pizzas au feu de bois et mozzarella à l’honneur, dans plusieurs quartiers.','Ici, burrata et mozzarella sont les vedettes de la carte, à côté des pizzas, des pâtes et des entrées à partager. On y va entre amis, avec un spritz.','oven-mozzarella:2'],
+ [['pizza'],'Focaciamo','Plaza de España',40.4233,-3.7084,'Focaccias garnies à emporter.','Idéal pour un déjeuner sur le pouce avant de marcher jusqu’au Temple de Debod.','focaciamo:1'],
+ [['table'],'Honest Greens','Gran Vía',40.4194,-3.6985,'Bols healthy et assiettes complètes.','Commande rapide et produits frais, pratique entre deux visites sur la Gran Vía.','honest-greens:3'],
+ [['table'],'Tiki Taco','Plusieurs adresses, dont calle San Bernardo 12',40.4207,-3.7073,'Taquería mexicaine, tacos à partir de 1 €.','Tortillas fraîches et salsas maison, ambiance de rue mexicaine ; on y passe vite, on commande plusieurs tacos à partager.','tiki-taco:1'],
+ [['table'],'Malvón','Plusieurs boutiques dans Madrid',null,null,'Empanadas argentines à emporter.','Une ou deux empanadas suffisent pour un en-cas ; il y a une boutique dans presque chaque quartier.','malvon:1'],
+ [['verre'],'Picalagartos','Gran Vía 21',40.4200,-3.7009,'Rooftop sur la Gran Vía, face à la tour Telefónica.','Venez au coucher du soleil pour voir la Gran Vía s’illuminer.','picalagartos:1'],
+ [['verre'],'360º Rooftop Riu','Plaza de España, 27e étage',40.4236,-3.7123,'Le rooftop le plus haut de Madrid, vue à 360°.','Entrée payante pour les personnes qui ne logent pas à l’hôtel ; le coucher de soleil y est spectaculaire.','riu:1'],
+ [['verre'],'Vincci Vía 66 (rooftop)','Gran Vía 66',40.4227,-3.7098,'Hôtel sur la Gran Vía avec terrasse sur le toit.','Plus calme que les grands rooftops, parfait pour un verre avant le dîner.','vincci:1'],
+ [['verre'],'Zafyro','Chueca',null,null,'Cocktails-spectacle inspirés des comédies musicales.','Chaque cocktail arrive avec sa mise en scène, fumée comprise : à faire au moins une fois.','zafyro:1v'],
+ [['verre'],'Bunker','Chamberí, calle Antonio Flores 5',40.4282,-3.6985,'Bar à cocktails où l’on peut proposer sa musique.','Ambiance détendue près d’Alonso Martínez, cocktails aux noms décalés.','bunker:1'],
+ [['verre'],'La Caníbal','Lavapiés, calle Argumosa 28',40.4085,-3.6960,'Vins naturels et bières artisanales à la pression.','Près du musée Reina Sofía ; grande table partagée, planches de fromages et tapas pour accompagner.','la-canibal:1'],
+ [['verre'],'100 Montaditos','Plusieurs adresses dans Madrid',null,null,'Mini-sandwichs et bière à tout petit prix.','Pas de la grande cuisine, mais imbattable pour un before entre amis.','100-montaditos:1'],
+ [['plein'],'Puerta del Sol','Sol',40.4169,-3.7035,'Le cœur de Madrid, incontournable.','Cherchez au sol la plaque du Kilómetro Cero, devant la Casa de Correos : c’est de là que partent toutes les routes d’Espagne. Au-dessus, l’horloge des douze coups du 31 décembre, et l’Ours et l’Arbousier, le symbole de la ville. Venez tôt le matin pour les photos sans la foule.',''],
+ [['plein'],'Plaza Mayor','Sol, centre historique',40.4155,-3.7074,'La grande place à arcades du vieux Madrid.','Achevée en 1619, elle a accueilli marchés, corridas et proclamations royales. Aujourd’hui : terrasses sous les arcades, bocadillo de calamares dans les bars autour, et en décembre le plus ancien marché de Noël de Madrid.',''],
+ [['plein'],'Plaza de Olavide','Chamberí',40.4321,-3.7022,'Place arborée entourée de terrasses : un verre le soir, un café le matin.','Plusieurs bars et cafés autour de la place : on s’installe là où il reste une table.','olavide:1'],
+ [['plein'],'Plaza del Dos de Mayo','Malasaña',40.4267,-3.7047,'La place emblématique de Malasaña : terrasses, cafés et ambiance de quartier.','Un café au soleil le matin, un verre en fin d’après-midi avant de dîner dans le quartier.','dos-de-mayo:1'],
+ [['plein'],'Templo de Debod','Parque del Oeste',40.4240,-3.7178,'Au parc : l’apéro sur l’herbe au coucher du soleil.','Apportez de quoi boire et grignoter, des cartes à jouer : la vue au sunset est l’une des plus belles de Madrid.','debod:1'],
+ [['plein'],'Casa de Campo','Moncloa, à l’ouest du centre',40.4165,-3.7360,'Le plus grand parc de Madrid, pour une vraie balade au vert.','Rejoignez-le en téléphérique depuis le Parque del Oeste, ou en métro jusqu’à la station Lago pour faire le tour du lac.','casa-de-campo:1'],
+ [['sortir'],'Fitz','Plaza de España, calle de la Princesa 1',40.4240,-3.7129,'Club chic installé dans une ancienne salle de concert.','House et hits dans une salle spectaculaire, écrans géants et tenue soignée.','fitz:1'],
+ [['sortir'],'Habanera','Plaza de Colón, calle de Génova 28',40.4252,-3.6929,'Restaurant spectaculaire qui se transforme en club après le dîner.','Dînez sous la verrière végétale puis restez : la musique monte vers minuit.','habanera:1'],
+ [['sortir'],'Teatro Kapital','Atocha, calle de Atocha 125',40.4098,-3.6937,'Le grand club sur sept étages, près d’Atocha.','Chaque étage a son ambiance musicale : un classique des nuits madrilènes.','kapital:1'],
+ [['sortir'],'Lula','Gran Vía 54',40.4206,-3.7068,'Club inspiré du Studio 54, en pleine Gran Vía.','House et hits, ambiance festive ; tenue casual chic.','lula:1'],
+ [['sortir'],'Teatro Barceló','Malasaña, calle de Barceló 11',40.4277,-3.6995,'La boîte élégante de Madrid, dans un ancien théâtre.','Tenue soignée exigée ; arrivez tôt pour éviter la file.','barcelo:1v'],
+ [['sortir'],'Teatro Magno','Sol, calle de Cedaceros 7',40.4169,-3.6987,'Ancien théâtre près de Sol devenu discothèque.','Hits, house et latino, tenue élégante demandée.','magno:1'],
+ [['sortir'],'BAM Karaoke Box','Recoletos 23',40.4231,-3.6898,'Karaoké en salles privées et bar à cocktails.','Réservez une salle pour votre groupe et commandez à boire depuis l’écran.','bam:1'],
+ [['sortir'],'Icon','Sol, calle del Doctor Cortezo 1',40.4142,-3.7030,'Club près de Sol, avec beaucoup de musique française.','Sous le Teatro Calderón ; parfait pour finir la nuit sur des tubes.','icon:1'],
+ [['sucre'],'Chocolatería San Ginés','Sol, Pasadizo de San Ginés',40.4169,-3.7071,'Le classique churros et chocolat épais.','Ouverte jusque tard : le meilleur moyen de finir une soirée.','san-gines:1'],
+ [['sucre'],'99 Cheesecake','Malasaña, calle Don Felipe 4',40.4256,-3.7026,'La part de cheesecake à 99 centimes.','C’est ce qui les a rendus célèbres : 99 centimes la part nature, sans toppings. Nappée de chocolat c’est un peu plus, à manger en marchant dans Malasaña.','99-cheesecake:1'],
+ [['sucre'],'Llaollao','Plusieurs boutiques dans Madrid',null,null,'Frozen yogurt avec fruits frais et toppings.','Plusieurs boutiques en centre-ville, pratique en se baladant.','llaollao:1'],
+ [['sucre'],'Maison Glacée','Retiro, calle de Alcalá 77',40.4211,-3.6852,'Glaces et sorbets artisanaux près du Retiro.','À emporter pour une balade dans le parc.','maison-glacee:1'],
+ [['verre'],'Dear Hotel (rooftop)','Gran Vía 80',40.4237,-3.7116,'Rooftop au bout de la Gran Vía, vue sur la Plaza de España.','Parfait au coucher du soleil, avant de descendre dîner à Malasaña ou d’aller au Temple de Debod.','dear-hotel:1']
+];
+const P=RAW.map((a,i)=>{const [slug,n]=(a[7]||':0').split(':');const v=/v$/.test(n);const k=parseInt(n)||0;
+  return {i,cats:a[0],cat:a[0][0],name:a[1],where:a[2],lat:a[3],lng:a[4],note:a[5],more:a[6],alt:a[8]||[],mine:'',
+  media:Array.from({length:k},(_,j)=>`photos/${slug}-${j+1}.${v?'mp4':'jpg'}`)}});
+
+P.find(p=>p.name=='Stade Santiago Bernabéu').fav='Mon astuce : Entrez dans le Starbucks du Bernabéu, on y voit le stade gratuitement.';
+P.find(p=>p.name=='Pez Tortilla').fav='Mon endroit préféré pour la tortilla.';
+P.find(p=>p.name=='Primor').fav='Mon coup de cœur : un must, tout est beaucoup moins cher qu’en France !';
+P.find(p=>p.name=='Picalagartos').fav='Mon coup de cœur : mon rooftop préféré.';
+P.find(p=>p.name=='Llaollao').fav='Mon coup de cœur : ma glace préférée.';
+P.find(p=>p.name=='Parque del Retiro').fav='Mon coup de cœur : mon parc préféré à Madrid.';
+P.find(p=>p.name=='Oven Mozzarella').fav='Ma pizza préférée : la Burrata y jamón ibérico, avec sa burrata crémeuse, ses copeaux de jamón et son basilic frais.';
+const MUSIC={'Fitz':'House, hip-hop et dance','Habanera':'DJ et musique live, ambiance cubaine','Teatro Kapital':'Un style par étage : house et dance, hip-hop, reggaeton et commercial, karaoké','Lula':'House, hip-hop et dance','Teatro Barceló':'Hits, house, dance et rock','Teatro Magno':'Hits, house, dance et latino','BAM Karaoke Box':'Ta propre playlist, parmi 20 000 titres','Icon':'Hits, house, latino et beaucoup de musique française'};
+P.forEach(p=>{if(MUSIC[p.name])p.music=MUSIC[p.name]});
+const PRICE={"Doña Manolita, la loterie": "Gratuit", "Puerta del Sol": "Gratuit", "Plaza Mayor": "Gratuit", "Primor": "€", "Mulaya et Ameè": "€", "Petits magasins de chaussures": "€", "Malasaña : pop-ups et friperies": "€–€€", "Bodegas El Maño": "€€", "Casa Macareno": "€€", "Pez Tortilla": "€", "Casa Dani": "€", "Lamiak": "€€", "Saona Chamberí": "€€", "Ochenta Grados": "€€", "El Viajero": "€€", "La Mi Venta": "€€€", "Tres Libras": "€€", "Honest Greens": "€€", "Tiki Taco": "€", "Malvón": "€", "NAP": "€€", "Oven Mozzarella": "€€", "Focaciamo": "€", "Billy Brunch": "€€", "Brunchit": "€€", "Ojalá": "€€", "Picalagartos": "€€€", "360º Rooftop Riu": "€€€", "Vincci Vía 66 (rooftop)": "€€", "Dear Hotel (rooftop)": "€€€", "Zafyro": "€€", "Bunker": "€€", "La Caníbal": "€€", "100 Montaditos": "€", "Plaza de Olavide": "€€", "Plaza del Dos de Mayo": "€", "Templo de Debod": "Gratuit", "Parque del Retiro": "Gratuit", "Casa de Campo": "Gratuit", "Fitz": "€€€", "Habanera": "€€€", "Teatro Kapital": "€€", "Lula": "€€€", "Teatro Barceló": "€€€", "Teatro Magno": "€€", "BAM Karaoke Box": "€€", "Icon": "€€", "Chocolatería San Ginés": "€", "99 Cheesecake": "€", "Llaollao": "€", "Maison Glacée": "€", "Museo Reina Sofía": "€", "Museo del Prado": "€€", "Espacio Fundación Telefónica": "€", "L’architecture de la Gran Vía": "Gratuit", "Mercado de San Miguel": "€€", "Mercado de la Cebada": "€", "El Rastro": "Gratuit", "Palacio Real": "Gratuit", "Hello Nails": "€", "Stade Santiago Bernabéu": "Gratuit"};
+P.forEach(p=>p.price=PRICE[p.name]||'');
+const KW={"Parque del Retiro":"parc jardin pique-nique picnic barque balade étang palacio de cristal nature",
+"Museo Reina Sofía":"musée museo art moderne contemporain picasso guernica dalí expo",
+"Museo del Prado":"musée museo peinture tableaux velázquez goya art classique",
+"Espacio Fundación Telefónica":"expo exposition musée gratuit tech las chicas del cable netflix série",
+"L’architecture de la Gran Vía":"architecture immeubles balade façades metrópolis capitol schweppes",
+"Mercado de San Miguel":"marché market verre apéro tapas dégustation",
+"Mercado de la Cebada":"marché market manger tapas poisson huîtres",
+"El Rastro":"marché aux puces brocante vintage dimanche shopping fripes antiquités vêtements bijoux",
+"Palacio Real":"palais visite coucher de soleil sunset jardins sabatini plaza de oriente",
+"Stade Santiago Bernabéu":"foot football real madrid stade starbucks gratuit",
+"Mulaya et Ameè":"vêtements mode femme shopping pas cher espagnol",
+"Petits magasins de chaussures":"chaussures baskets shopping pas cher",
+"Malasaña : pop-ups et friperies":"friperie vintage seconde main pop-up créateurs shopping vêtements",
+"Primor":"maquillage makeup parfum parfums parapharmacie skincare soin crème cosmétiques beauté pas cher",
+"Doña Manolita, la loterie":"loterie lotería gordo noël file attente chance billet sol",
+"Puerta del Sol":"place kilometro cero horloge nouvel an raisins campanadas ours madroño centre",
+"Plaza Mayor":"place arcades marché de noël bocadillo calamares calamars terrasse histoire",
+"Hello Nails":"ongles manucure manicure pédicure beauté nails vernis",
+"Bodegas El Maño":"tapas vermut vermouth calamars calamares torreznos patatas bravas vin bodega",
+"Casa Macareno":"tapas vermut croquetas croquettes rosalía taberne",
+"Pez Tortilla":"tortilla omelette croquetas croquettes bière cerveza artisanale",
+"Casa Dani":"tortilla omelette marché menu del día",
+"Lamiak":"tapas pintxos croquetas croquettes poulpe pulpo tostas vin",
+"Saona Chamberí":"méditerranéen restaurant pâtes pasta risotto poisson tacos",
+"Ochenta Grados":"mini plats à partager cocktails néons déco dîner",
+"El Viajero":"tapas terrasse la latina vin dîner",
+"La Mi Venta":"cuisine espagnole traditionnelle viande cave voûte dîner",
+"Tres Libras":"riz arroz paella poêle",
+"Billy Brunch":"brunch œufs bénédicte eggs benedict avocado toast avocat café pancakes jus",
+"Brunchit":"brunch avocado toast avocat açaí bowl fruits café",
+"Ojalá":"brunch œufs saumon avocado toast cocktails sable plage",
+"NAP":"pizza napolitaine italien",
+"Oven Mozzarella":"pizza burrata jambon italien pâtes pasta",
+"Focaciamo":"focaccia sandwich italien à emporter pas cher",
+"Honest Greens":"healthy sain salade bowl végétarien veggie poulet légumes",
+"Tiki Taco":"tacos mexicain nachos sangria pas cher",
+"Malvón":"empanadas argentin à emporter pas cher snack",
+"Picalagartos":"rooftop terrasse vue cocktails coucher de soleil sunset",
+"360º Rooftop Riu":"rooftop terrasse vue panoramique cocktails coucher de soleil sunset",
+"Vincci Vía 66 (rooftop)":"rooftop terrasse vue cocktails",
+"Zafyro":"cocktails bar fumée chueca",
+"Bunker":"cocktails bar musique playlist",
+"La Caníbal":"vin naturel bière cerveza cave bar",
+"100 Montaditos":"bière cerveza montaditos sandwich pas cher apéro",
+"Plaza de Olavide":"place terrasse café verre chamberí",
+"Plaza del Dos de Mayo":"place terrasse café verre malasaña",
+"Templo de Debod":"temple égyptien coucher de soleil sunset pique-nique vue",
+"Casa de Campo":"parc nature balade vélo pique-nique lac",
+"Fitz":"boîte club soirée danser",
+"Habanera":"boîte club soirée danser restaurant cubain",
+"Teatro Kapital":"boîte club soirée danser étages",
+"Lula":"boîte club soirée danser",
+"Teatro Barceló":"boîte club soirée danser",
+"Teatro Magno":"boîte club soirée danser théâtre",
+"BAM Karaoke Box":"karaoké karaoke chanter soirée cocktails",
+"Icon":"boîte club soirée danser musique française",
+"Chocolatería San Ginés":"churros chocolat chocolate porras goûter dessert",
+"99 Cheesecake":"cheesecake gâteau dessert pas cher",
+"Llaollao":"glace frozen yogurt yaourt helado dessert",
+"Maison Glacée":"glace sorbet helado dessert",
+"Dear Hotel (rooftop)":"rooftop piscine terrasse vue cocktails"};
+const ART={"Bodegas El Maño":"photos/art/el-mano.jpg","Casa Macareno":"photos/art/casa-macareno.jpg","Pez Tortilla":"photos/art/pez-tortilla.jpg","Casa Dani":"photos/art/casa-dani.jpg","Lamiak":"photos/art/lamiak-2.jpg","Ochenta Grados":"photos/art/ochenta-grados-2.jpg","Saona Chamberí":"photos/art/saona.jpg","El Viajero":"photos/art/el-viajero.jpg","La Mi Venta":"photos/art/la-mi-venta.jpg","Tres Libras":"photos/art/tres-libras.jpg","Honest Greens":"photos/art/honest-greens.jpg","Tiki Taco":"photos/art/tiki-taco.jpg","Malvón":"photos/art/malvon.jpg","NAP":"photos/art/nap.jpg","Oven Mozzarella":"photos/art/oven-mozzarella.jpg","Focaciamo":"photos/art/focaciamo.jpg","Billy Brunch":"photos/art/billy-brunch.jpg","Brunchit":"photos/art/brunchit.jpg","Ojalá":"photos/art/ojala.jpg","Picalagartos":"photos/art/picalagartos.jpg","360º Rooftop Riu":"photos/art/riu.jpg","Vincci Vía 66 (rooftop)":"photos/art/vincci.jpg","Zafyro":"photos/art/zafyro.jpg","Bunker":"photos/art/bunker.jpg","La Caníbal":"photos/art/la-canibal.jpg","100 Montaditos":"photos/art/100-montaditos.jpg","Dear Hotel (rooftop)":"photos/art/dear-hotel.jpg","Fitz":"photos/art/fitz.jpg","Habanera":"photos/art/habanera.jpg","Teatro Kapital":"photos/art/kapital.jpg","Lula":"photos/art/lula.jpg","Teatro Barceló":"photos/art/barcelo.jpg","Teatro Magno":"photos/art/magno.jpg","BAM Karaoke Box":"photos/art/bam.jpg","Icon":"photos/art/icon.jpg","Chocolatería San Ginés":"photos/art/san-gines.jpg","99 Cheesecake":"photos/art/99-cheesecake.jpg","Llaollao":"photos/art/llaollao.jpg","Maison Glacée":"photos/art/maison-glacee.jpg","Parque del Retiro":"photos/art/retiro.jpg","Museo Reina Sofía":"photos/art/reina-sofia.jpg","Museo del Prado":"photos/art/prado.jpg","Espacio Fundación Telefónica":"photos/art/telefonica.jpg","L’architecture de la Gran Vía":"photos/art/gran-via.jpg","Mercado de San Miguel":"photos/art/san-miguel.jpg","Mercado de la Cebada":"photos/art/cebada.jpg","El Rastro":"photos/art/rastro.jpg","Palacio Real":"photos/art/palacio-real.jpg","Stade Santiago Bernabéu":"photos/art/bernabeu.jpg","Hello Nails":"photos/art/hello-nails.jpg","Plaza de Olavide":"photos/art/olavide.jpg","Plaza del Dos de Mayo":"photos/art/dos-de-mayo.jpg","Templo de Debod":"photos/art/debod.jpg","Casa de Campo":"photos/art/casa-de-campo.jpg","Mulaya et Ameè":"photos/art/mulaya.jpg","Petits magasins de chaussures":"photos/art/chaussures.jpg","Malasaña : pop-ups et friperies":"photos/art/malasana.jpg","Primor":"photos/art/primor.jpg","Puerta del Sol":"photos/art/sol.jpg","Doña Manolita, la loterie":"photos/art/dona-manolita.jpg","Plaza Mayor":"photos/art/plaza-mayor.jpg"};
+P.forEach(p=>p.art=ART[p.name]||'');
+let ENV=new Set();try{ENV=new Set(JSON.parse(localStorage.getItem('madrid-envies')||'[]'))}catch(e){}
+function saveEnv(){try{localStorage.setItem('madrid-envies',JSON.stringify([...ENV]))}catch(e){}}
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const catOf=id=>CATS.find(c=>c.id==id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dir=p=>'https://www.google.com/maps/'+(p.lat==null?'search/?api=1&query=':'dir/?api=1&destination=')+encodeURIComponent(p.name+', Madrid');
+const dirLL=(a,b)=>`https://www.google.com/maps/dir/?api=1&destination=${a},${b}`;
+const $=id=>document.getElementById(id);
+const IGo='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>';
+const IPin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const XI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+/* illustrations de remplacement, par chapitre */
+const S='fill="none" stroke="#0f1d3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+const ILL={shop:`<path d="M24 36h52l-5 46H29z" fill="#fff" ${S.replace('fill="none" ','')}/><path d="M38 44V30a12 12 0 0 1 24 0v14" ${S}/><path d="M40 60l10 8 10-8" fill="none" stroke="#8f1d2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+ tapas:`<path d="M14 70h72" ${S}/><path d="M22 70a28 12 0 0 0 56 0" fill="#fff" ${S.replace('fill="none" ','')}/><path d="M32 66l18-26 18 26z" fill="#e9c46a" ${S.replace('fill="none" ','')}/><path d="M78 20v22a8 8 0 0 1-16 0V20z" fill="#fff" ${S.replace('fill="none" ','')}/><path d="M70 50v14M64 64h12" ${S}/>`,
+ table:`<circle cx="50" cy="52" r="26" fill="#fff" ${S.replace('fill="none" ','')}/><circle cx="50" cy="52" r="16" ${S}/><path d="M14 30v44M10 30v12a4 4 0 0 0 8 0V30M86 30c-6 4-6 18 0 20v24" ${S}/>`,
+ brunch:`<path d="M24 40h44v14a22 22 0 0 1-44 0z" fill="#fff" ${S.replace('fill="none" ','')}/><path d="M68 44h6a8 8 0 0 1 0 16h-8" ${S}/><path d="M16 80h68" ${S}/><path d="M46 52c-6-6-12 2-0 8 12-6 6-14 0-8z" fill="#c98a95" ${S.replace('fill="none" ','')}/>`,
+ pizza:`<path d="M20 28c20-10 44-10 64 0L52 86z" fill="#e9c46a" ${S.replace('fill="none" ','')}/><path d="M20 28c20-10 44-10 64 0" stroke="#0f1d3a" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="44" cy="42" r="5" fill="#a8434f"/><circle cx="60" cy="40" r="5" fill="#a8434f"/><circle cx="52" cy="58" r="5" fill="#a8434f"/>`,
+ verre:`<path d="M24 24h52L50 54z" fill="#d6e4f2" ${S.replace('fill="none" ','')}/><path d="M50 54v24M36 80h28" ${S}/><circle cx="72" cy="24" r="10" fill="#e9c46a" ${S.replace('fill="none" ','')}/><path d="M58 14l-10 20" ${S}/>`,
+ sortir:`<path d="M50 8v14" ${S}/><circle cx="50" cy="48" r="26" fill="#fff" ${S.replace('fill="none" ','')}/><path d="M24 48h52M50 22v52M30 34h40M30 62h40M38 26c-6 14-6 30 0 44M62 26c6 14 6 30 0 44" ${S}/><path d="M14 20l4 4M86 20l-4 4M14 80l4-4M86 80l-4-4" ${S}/>`,
+ sucre:`<path d="M34 46h32L50 90z" fill="#ffd9a0" ${S.replace('fill="none" ','')}/><circle cx="42" cy="38" r="12" fill="#ffc1d6" ${S.replace('fill="none" ','')}/><circle cx="58" cy="38" r="12" fill="#fff" ${S.replace('fill="none" ','')}/><circle cx="50" cy="26" r="11" fill="#c9b8ff" ${S.replace('fill="none" ','')}/>`,
+ voir:`<path d="M14 84h72M18 78h64M22 40h56L50 20z" fill="#fff" ${S.replace('fill="none" ','')}/><path d="M28 44v30M42 44v30M58 44v30M72 44v30" ${S}/>`,
+ plein:`<circle cx="72" cy="26" r="11" fill="#e9c46a" ${S.replace('fill="none" ','')}/><path d="M36 86V56" ${S}/><circle cx="36" cy="42" r="20" fill="#9fb8a6" ${S.replace('fill="none" ','')}/><path d="M10 86h80" ${S}/><path d="M60 86v-18h26v18M60 68l13-10 13 10" ${S}/>`,
+ dormir:`<path d="M14 70V34M14 56h72v14M86 56V48a10 10 0 0 0-10-10H44v18" ${S}/><rect x="20" y="42" width="18" height="12" rx="5" fill="#fff" ${S.replace('fill="none" ','')}/><path d="M62 18h12l-12 12h12" ${S}/>`
+};
+function media(u,alt){return /\.mp4$/.test(u)?`<video src="${esc(u)}" autoplay muted loop playsinline aria-label="${esc(alt)}"></video>`:`<img src="${esc(u)}" alt="${esc(alt)}" loading="lazy">`}
+function photo(p,c){return `<div class="ph" style="--c:${catOf(c||p.cat).c}">${p.art?`<img src="${esc(p.art)}" alt="Illustration de ${esc(p.name)}" loading="lazy">`:p.media.length?media(p.media[0],p.name):`<svg class="ill" viewBox="0 0 100 100" aria-hidden="true">${ILL[c||p.cat]}</svg>`}</div>`}
+function gallery(p){if(p.media.length==1)return `<div class="ph" style="--c:${catOf(p.cat).c}">${media(p.media[0],p.name)}</div>`;if(!p.media.length)return photo(p);
+  return `<div class="gal">${p.media.map((u,k)=>`<div class="ph">${media(u,p.name+', photo '+(k+1))}</div>`).join('')}</div><div class="gdots">${p.media.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>`}
+
+$('count').textContent=`${P.length} adresses testées`;
+function tile(p,c){return `<div class="tile"><button class="open" data-i="${p.i}">${photo(p,c)}<b>${esc(p.name)}</b><small>${esc(p.where.split(',')[0])}${p.price?' · '+esc(p.price):''}</small></button><button class="heart${ENV.has(p.name)?' on':''}" data-n="${esc(p.name)}" aria-pressed="${ENV.has(p.name)}" aria-label="Ajouter ${esc(p.name)} à mes envies">${HEART}</button></div>`}
+function renderEnv(){const l=P.filter(p=>ENV.has(p.name));
+  $('envGrid').innerHTML=l.length?l.map(p=>tile(p,p.cat)).join(''):`<p class="empty">Touchez le cœur d’une adresse pour la garder ici et la retrouver pendant votre séjour.</p>`;
+  $('envCount').textContent=l.length?`${l.length} adresse${l.length>1?'s':''} gardée${l.length>1?'s':''}`:'';
+  document.querySelectorAll('.heart').forEach(h=>{const on=ENV.has(h.dataset.n);h.classList.toggle('on',on);h.setAttribute('aria-pressed',on)});
+  const sh=document.querySelector('.place .envbtn');if(sh){const on=ENV.has(sh.dataset.n);sh.classList.toggle('on',on);sh.lastChild.textContent=on?'Dans mes envies':'Mes envies'}}
+document.addEventListener('click',e=>{const h=e.target.closest('.heart,.envbtn');if(!h)return;e.stopPropagation();const n=h.dataset.n;const add=!ENV.has(n);add?ENV.add(n):ENV.delete(n);saveEnv();renderEnv();if(add){document.querySelectorAll('.heart,.envbtn').forEach(x=>{if(x.dataset.n==n){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')}})}});
+
+const PAGES={decouvrir:['voir','plein','shop'],manger:['tapas','table','pizza','brunch','verre','sortir','sucre']};
+const trow=$('tabs');let tlock=0,tabs=[],page='decouvrir';
+function setTab(id){tabs.forEach(t=>t.classList.toggle('on',t.dataset.id==id));const on=tabs.find(t=>t.dataset.id==id);if(on)trow.scrollTo({left:on.offsetLeft-(trow.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}
+const io=new IntersectionObserver(es=>{if(Date.now()-tlock<900)return;es.forEach(e=>{if(e.isIntersecting)setTab(e.target.id)})},{rootMargin:'-40% 0px -55% 0px'});
+function renderPage(pg,jump){page=pg;{const ch=$('chapters');ch.classList.remove('sw');void ch.offsetWidth;ch.classList.add('sw')}const cs=CATS.filter(c=>PAGES[pg].includes(c.id));
+  document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.pg==pg;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  trow.innerHTML=`<button class="srch" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>`+cs.map(c=>`<a href="#${c.id}" data-id="${c.id}">${c.name}</a>`).join('')+`<a href="#envies" data-id="envies" class="envtab">${HEART}Mes envies</a>`;
+  $('chapters').innerHTML=cs.map(c=>`<section class="chap" id="${c.id}"><header><h2>${c.title}</h2><p>${c.intro}</p>${c.tip?`<div class="fav tip"><b>Mon conseil</b>${esc(c.tip)}</div>`:''}</header><div class="grid">`+
+    P.filter(p=>p.cats.includes(c.id)).map(p=>tile(p,c.id)).join('')+`</div></section>`).join('');
+  tabs=[...trow.querySelectorAll('a')];io.disconnect();document.querySelectorAll('.chap').forEach(x=>io.observe(x));
+  setTab(cs[0].id);trow.scrollLeft=0;
+  if(jump){const nav=document.querySelector('.tabs');window.scrollTo({top:document.querySelector('.tabs').offsetTop})}}
+trow.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();tlock=Date.now();setTab(a.dataset.id);
+  const sec=document.getElementById(a.dataset.id),nav=document.querySelector('.tabs');
+  window.scrollTo({top:sec.getBoundingClientRect().top+scrollY-nav.offsetHeight+1,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.pg!=page)renderPage(b.dataset.pg,true)});
+renderPage('decouvrir');
+
+let lastTile=null;
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hideLayer(el,cb){if(el.hidden)return;if(RM()){el.hidden=true;cb&&cb();return}el.classList.add('out');setTimeout(()=>{el.classList.remove('out');el.hidden=true;const pl=el.querySelector('.place');if(pl)pl.style.transform='';cb&&cb()},230)}
+function openPlace(i){const p=P[i],c=catOf(p.cat),sh=$('sheet');
+  sh.innerHTML=`<article class="place"><button class="close" id="pclose" aria-label="Fermer la fiche">${XI}</button>${gallery(p)}
+    <div class="pb"><h3>${esc(p.name)}</h3><div class="where">${p.cats.map(k=>catOf(k).title).join(' et ')} · ${esc(p.where)}${p.price?' · '+esc(p.price):''}</div><p>${esc(p.note)}</p>${p.music?`<div class="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span><b>Musique</b>${esc(p.music)}</span></div>`:''}<p class="more">${esc(p.more)}</p>${p.fav?(t=>`<div class="fav"><b>${t?'Astuce':'Coup de cœur'}</b>${esc(t?p.fav.slice(13):p.fav)}</div>`)(p.fav.startsWith('Mon astuce : ')):''}
+    <div class="acts"><a class="go" href="${dir(p)}" target="_blank" rel="noopener">${IGo}${p.alt.length?'Adresse 1':'Y aller'}</a>${p.alt.map(a=>`<a class="go alt" href="${dirLL(a[1],a[2])}" target="_blank" rel="noopener">${IGo}${esc(a[0])}</a>`).join('')}${p.lat!=null?`<button class="see" data-i="${p.i}">${IPin}Carte</button>`:''}<button class="see envbtn${ENV.has(p.name)?' on':''}" data-n="${esc(p.name)}">${HEART}<span>${ENV.has(p.name)?'Dans mes envies':'Mes envies'}</span></button></div></div></article>`;
+  sh.classList.remove('out');sh.hidden=false;document.body.style.overflow='hidden';$('pclose').focus({preventScroll:true})}
+function closePlace(){hideLayer($('sheet'),()=>{if($('mapov').hidden&&$('so').hidden)document.body.style.overflow='';if(lastTile&&$('so').hidden)lastTile.focus()})}
+$('sheet').addEventListener('click',e=>{if(e.target.id=='sheet'||e.target.closest('#pclose'))closePlace();const b=e.target.closest('.see:not(.envbtn)');if(b){closePlace();openMap(+b.dataset.i)}});
+$('sheet').addEventListener('scroll',e=>{const g=e.target;if(!g.classList||!g.classList.contains('gal'))return;const k=Math.round(g.scrollLeft/g.clientWidth);g.nextElementSibling.querySelectorAll('i').forEach((d,n)=>d.classList.toggle('on',n==k))},true);
+document.querySelector('main.wrap').addEventListener('click',e=>{const b=e.target.closest('.open');if(b){lastTile=b;openPlace(+b.dataset.i)}});
+renderEnv();
+
+/* carte */
+const PM=P.filter(p=>p.lat!=null);
+const SC=28530,K=.762,X=l=>(l+3.722)*K*SC,Y=a=>(40.452-a)*SC,pt=([a,l])=>X(l).toFixed(1)+','+Y(a).toFixed(1);
+const ROADS=[[2.2,[[40.4236,-3.7121],[40.42,-3.7058],[40.4199,-3.702],[40.4189,-3.6965]]],[1.8,[[40.4168,-3.7035],[40.418,-3.699],[40.4193,-3.6931],[40.42,-3.6888],[40.424,-3.676]]],[2.6,[[40.4075,-3.6918],[40.4193,-3.6931],[40.4254,-3.6905],[40.4378,-3.692],[40.446,-3.692],[40.453,-3.6905]]],[1.8,[[40.4236,-3.7121],[40.43,-3.715],[40.4349,-3.719]]],[1.8,[[40.4236,-3.7121],[40.4185,-3.713],[40.41,-3.7145],[40.406,-3.714]]],[1.3,[[40.42,-3.7015],[40.4262,-3.701],[40.429,-3.702],[40.4335,-3.703]]],[1.3,[[40.4335,-3.703],[40.44,-3.7035],[40.447,-3.704],[40.453,-3.704]]],[1.8,[[40.4254,-3.6905],[40.4277,-3.6955],[40.429,-3.702],[40.43,-3.7065],[40.4305,-3.7155],[40.432,-3.722]]],[1.3,[[40.415,-3.7075],[40.411,-3.7085],[40.406,-3.711],[40.403,-3.712]]],[1.3,[[40.447,-3.704],[40.4465,-3.692],[40.446,-3.68]]],[1,[[40.4215,-3.7075],[40.43,-3.7065]]],[1.3,[[40.415,-3.703],[40.411,-3.698],[40.4075,-3.6918]]],[1.3,[[40.421,-3.6885],[40.4254,-3.6875],[40.438,-3.686],[40.445,-3.685]]],[.9,[[40.4236,-3.7121],[40.4215,-3.7075],[40.4185,-3.705],[40.4168,-3.7035]]],[.9,[[40.4168,-3.7035],[40.414,-3.7075],[40.412,-3.711],[40.41,-3.7145]]],[.9,[[40.4199,-3.7],[40.424,-3.6985],[40.4277,-3.6955]]],[.9,[[40.4262,-3.701],[40.4262,-3.6964],[40.4254,-3.6905]]],[.9,[[40.4248,-3.704],[40.4236,-3.7121]]],[.9,[[40.414,-3.7075],[40.4117,-3.7093]]]];
+const PARKS=[[[40.42,-3.687],[40.4205,-3.683],[40.4185,-3.6765],[40.41,-3.679],[40.4075,-3.685],[40.412,-3.688]],[[40.43,-3.719],[40.4245,-3.715],[40.4205,-3.7185],[40.42,-3.726],[40.43,-3.726]],[[40.4195,-3.715],[40.4195,-3.718],[40.411,-3.72],[40.4105,-3.716]]];
+const AREAS=[['Malasaña',40.4283,-3.7058],['Chueca',40.4228,-3.6972],['La Latina',40.4094,-3.7082],['Sol',40.4158,-3.7028],['Chamberí',40.4385,-3.699],['Salamanca',40.432,-3.68],['Argüelles',40.4325,-3.7175],['Lavapiés',40.4072,-3.701],['Retiro',40.415,-3.6825]];
+const svg=$('map'),stage=$('mstage'),pinsEl=$('pins'),rail=$('mrail');let V={x:0,y:0,s:1},active=null,anim=0,filt='all',railLock=0;
+const shown=()=>PM.filter(p=>filt=='all'?true:filt=='envies'?ENV.has(p.name):p.cats.includes(filt));
+const thumb=p=>p.art||(p.media.find(u=>!/\.mp4$/.test(u))||'');
+pinsEl.innerHTML=PM.map(p=>`<button class="mpin" data-i="${p.i}" style="--c:${catOf(p.cat).dot};${thumb(p)?`background-image:url('${thumb(p)}')`:''}" aria-label="${esc(p.name)}"><b>${esc(p.name)}</b></button>`).join('');
+function draw(){
+  const w=stage.clientWidth,h=stage.clientHeight,u=V.s;
+  svg.setAttribute('viewBox',`${V.x} ${V.y} ${w*u} ${h*u}`);
+  let s=`<rect x="${V.x-99}" y="${V.y-99}" width="${w*u+200}" height="${h*u+200}" fill="#eef2f8"/>`;
+  s+=PARKS.map(k=>`<polygon points="${k.map(pt).join(' ')}" fill="#d3e5d6"/>`).join('');
+  s+=ROADS.map(r=>`<polyline points="${r[1].map(pt).join(' ')}" fill="none" stroke="#d3dceb" stroke-width="${(r[0]*3+3)*u}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  s+=ROADS.map(r=>`<polyline points="${r[1].map(pt).join(' ')}" fill="none" stroke="#fff" stroke-width="${r[0]*3*u}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  s+=AREAS.map(a=>`<text x="${X(a[2])}" y="${Y(a[1])}" font-size="${14*u}" fill="#7d8aa6" font-family="'DM Serif Display',serif" font-style="italic" text-anchor="middle" letter-spacing="${.3*u}">${a[0]}</text>`).join('');
+  svg.innerHTML=s;
+  const vis=new Set(shown().map(p=>p.i));
+  pinsEl.querySelectorAll('.mpin').forEach(el=>{const p=P[+el.dataset.i];el.style.transform=`translate(${(X(p.lng)-V.x)/u}px,${(Y(p.lat)-V.y)/u}px)`;el.classList.toggle('on',p.i==active);el.classList.toggle('dim',!vis.has(p.i))});
+}
+function go(T,instant){cancelAnimationFrame(anim);if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){V=T;draw();return}
+  const A={...V},t0=performance.now();const st=t=>{const k=Math.min((t-t0)/380,1),e=1-Math.pow(1-k,3);V={x:A.x+(T.x-A.x)*e,y:A.y+(T.y-A.y)*e,s:A.s+(T.s-A.s)*e};draw();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+const PAD=()=>({t:$('mapov').querySelector('header').offsetHeight+30,b:rail.offsetHeight+30,l:40,r:70});
+function fit(pts,instant){if(!pts.length)return;const w=stage.clientWidth,h=stage.clientHeight,pd=PAD(),xs=pts.map(p=>X(p.lng)),ys=pts.map(p=>Y(p.lat));
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),s=Math.max(Math.max(x1-x0,60)/(w-pd.l-pd.r),Math.max(y1-y0,60)/(h-pd.t-pd.b),.12);
+  go({s,x:(x0+x1)/2-(pd.l+(w-pd.l-pd.r)/2)*s,y:(y0+y1)/2-(pd.t+(h-pd.t-pd.b)/2)*s},instant)}
+function centerOn(p){const w=stage.clientWidth,h=stage.clientHeight,pd=PAD(),s=Math.min(V.s,1.3);go({s,x:X(p.lng)-w/2*s,y:Y(p.lat)-(pd.t+(h-pd.t-pd.b)/2)*s})}
+function core(l){const c=l.filter(p=>p.lat>40.404&&p.lat<40.433&&p.lng>-3.716&&p.lng<-3.684);return c.length>=3?c:l}
+function renderRail(){const l=shown();
+  rail.innerHTML=l.length?l.map(p=>`<article class="mcard" data-i="${p.i}" style="--c:${catOf(p.cat).c};--d:${catOf(p.cat).dot}">${thumb(p)?`<img src="${esc(thumb(p))}" alt="" loading="lazy">`:'<span class="mi"></span>'}<div><em>${catOf(p.cat).name}</em><b>${esc(p.name)}</b><small>${esc(p.where.split(',')[0])}${p.price?' · '+esc(p.price):''}</small><div class="ma"><button class="rd" data-i="${p.i}">Fiche</button><a href="${dir(p)}" target="_blank" rel="noopener">${IGo}Y aller</a></div></div></article>`).join(''):`<article class="mcard"><div><b>Rien ici pour l’instant</b><small>Ajoutez des adresses à vos envies avec le cœur.</small></div></article>`}
+function pick(i,center,fromRail){active=i;draw();rail.querySelectorAll('.mcard').forEach(c=>c.classList.toggle('on',+c.dataset.i==i));
+  if(center)centerOn(P[i]);
+  if(!fromRail){const c=rail.querySelector(`.mcard[data-i="${i}"]`);if(c){railLock=Date.now();rail.scrollTo({left:c.offsetLeft-(rail.clientWidth-c.offsetWidth)/2,behavior:'smooth'})}}}
+let rt=0;rail.addEventListener('scroll',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Date.now()-railLock<700)return;const mid=rail.scrollLeft+rail.clientWidth/2;let best=null,bd=1e9;rail.querySelectorAll('.mcard[data-i]').forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});if(best&&+best.dataset.i!==active)pick(+best.dataset.i,true,true)},120)});
+function renderChips(){const used=CATS.filter(c=>PM.some(p=>p.cats.includes(c.id)));
+  $('mchips').innerHTML=`<button data-f="all" aria-pressed="${filt=='all'}">Tout</button>`+used.map(c=>`<button data-f="${c.id}" aria-pressed="${filt==c.id}" style="--d:${c.dot}"><i></i>${c.name}</button>`).join('')+`<button data-f="envies" aria-pressed="${filt=='envies'}">${HEART}Mes envies</button>`}
+function setFilter(f,keep){filt=f;renderChips();renderRail();renderDrawer();const l=shown();if(!keep){fit(f=='all'?core(l):l);if(l.length)pick(l[0].i,false)}else draw()}
+$('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFilter(b.dataset.f)});
+
+function renderDrawer(){const used=CATS.filter(c=>PM.some(p=>p.cats.includes(c.id)));const n=f=>PM.filter(p=>f=='all'||(f=='envies'?ENV.has(p.name):p.cats.includes(f))).length;
+  $('mdlist').innerHTML=`<button data-f="all" aria-pressed="${filt=='all'}" style="--d:#0f1d3a"><i></i>Tout voir<em>${n('all')}</em></button>`+used.map(c=>`<button data-f="${c.id}" aria-pressed="${filt==c.id}" style="--d:${c.dot}"><i></i>${c.title}<em>${n(c.id)}</em></button>`).join('')+`<button data-f="envies" aria-pressed="${filt=='envies'}" style="--d:#7a1f2e"><i></i>Mes envies<em>${n('envies')}</em></button>`;
+  const cur=filt=='all'?used:filt=='envies'?[]:used.filter(c=>c.id==filt);$('mcdots').innerHTML=cur.slice(0,5).map(c=>`<i style="background:${c.dot}"></i>`).join('')}
+$('mcat').addEventListener('click',()=>{renderDrawer();$('mdr').hidden=false});
+$('mdr').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b){hideLayer($('mdr'));setFilter(b.dataset.f);renderDrawer();const c=$('mchips').querySelector(`[data-f="${b.dataset.f}"]`);if(c)c.scrollIntoView({inline:'center',block:'nearest'})}else if(e.target.id=='mdr')hideLayer($('mdr'))});
+function openMap(i){$('mapov').hidden=false;document.body.style.overflow='hidden';filt='all';renderChips();renderRail();renderDrawer();$('mdr').hidden=true;
+  requestAnimationFrame(()=>{if(i==null){fit(core(PM),true);pick(PM[0].i,false)}else{fit(core(PM),true);pick(i,true)}})}
+function closeMap(){hideLayer($('mapov'),()=>{document.body.style.overflow=''})}
+$('fab').addEventListener('click',()=>openMap(null));
+$('close').addEventListener('click',closeMap);
+document.addEventListener('keydown',e=>{if(e.key!='Escape')return;if(!$('mdr').hidden){hideLayer($('mdr'));return}if(!$('sheet').hidden)closePlace();else if(!$('mapov').hidden)closeMap()});
+rail.addEventListener('click',e=>{const b=e.target.closest('.rd');if(b){openPlace(+b.dataset.i);return}const c=e.target.closest('.mcard[data-i]');if(c&&!e.target.closest('a'))pick(+c.dataset.i,true,true)});
+const zoom=k=>{const w=stage.clientWidth,h=stage.clientHeight,cx=V.x+w/2*V.s,cy=V.y+h/2*V.s,s=Math.min(Math.max(V.s*k,.05),3);go({s,x:cx-w/2*s,y:cy-h/2*s})};
+$('zin').addEventListener('click',()=>zoom(.6));$('zout').addEventListener('click',()=>zoom(1.6));$('zfit').addEventListener('click',()=>fit(shown()));
+const ptrs=new Map();let g0=null,moved=0;
+const snap=()=>{const a=[...ptrs.values()];if(!a.length)return null;return {n:a.length,x:a.reduce((s,p)=>s+p.x,0)/a.length,y:a.reduce((s,p)=>s+p.y,0)/a.length,d:a.length>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):1}};
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});cancelAnimationFrame(anim);moved=0;g0=snap()});
+stage.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const g=snap();if(!g0)return;if(g.n!=g0.n){g0=g;return}
+  const r=stage.getBoundingClientRect(),k=g.n>1?g0.d/g.d:1,s=Math.min(Math.max(V.s*k,.05),3),wx=V.x+(g0.x-r.left)*V.s,wy=V.y+(g0.y-r.top)*V.s;
+  V={s,x:wx-(g.x-r.left)*s,y:wy-(g.y-r.top)*s};moved+=Math.abs(g.x-g0.x)+Math.abs(g.y-g0.y);g0=g;draw()});
+stage.addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);g0=ptrs.size?snap():null;if(!ptrs.size&&moved<8){const el=document.elementFromPoint(e.clientX,e.clientY),p=el&&el.closest&&el.closest('.mpin');if(p)pick(+p.dataset.i,true)}});
+stage.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);g0=null});
+stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,s=Math.min(Math.max(V.s*Math.exp(e.deltaY*.0015),.05),3),wx=V.x+mx*V.s,wy=V.y+my*V.s;V={s,x:wx-mx*s,y:wy-my*s};draw()},{passive:false});
+pinsEl.addEventListener('keydown',e=>{const g=e.target.closest('.mpin');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(+g.dataset.i,true)}});
+
+
+(()=>{const sh=$('sheet');let sy=null,sx=0,dy=0,pl=null,on=false;
+sh.addEventListener('touchstart',e=>{pl=e.target.closest('.place');if(!pl||pl.scrollTop>2){sy=null;return}sy=e.touches[0].clientY;sx=e.touches[0].clientX;dy=0;on=false},{passive:true});
+sh.addEventListener('touchmove',e=>{if(sy==null)return;const t=e.touches[0],d=t.clientY-sy,dx=Math.abs(t.clientX-sx);if(!on){if(d>8&&d>dx){on=true;pl.style.transition='none'}else if(dx>8||d<-4){sy=null;return}}if(on){dy=Math.max(0,d);pl.style.transform=`translateY(${dy}px)`}},{passive:true});
+sh.addEventListener('touchend',()=>{if(sy==null||!on){sy=null;return}sy=null;if(dy>110)closePlace();else{pl.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)';pl.style.transform='';setTimeout(()=>{if(pl)pl.style.transition=''},280)}});})();
+/* recherche */
+const norm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ');
+P.forEach(p=>{p.hay=' '+norm([p.name,p.where,p.note,p.more,p.fav,p.music,KW[p.name],p.cats.map(k=>catOf(k).name+' '+catOf(k).title).join(' ')].join(' '))+' ';p.hn=norm(p.name)});
+const SUG=['Tapas','Patatas bravas','Tortilla','Croquetas','Pizza','Pâtes','Brunch','Rooftop','Cocktails','Vin','Churros','Glace','Musée','Pas cher','Coucher de soleil','Danser'];
+$('ssug').innerHTML=SUG.map(t=>`<button>${t}</button>`).join('');
+function search(q){const toks=norm(q).split(/\s+/).filter(Boolean).map(t=>t.length>3?t.replace(/s$/,''):t);
+  const idle=!toks.length;$('sidle').hidden=!idle;$('scount').hidden=idle;if(idle){$('sres').innerHTML='';return}
+  const ph=toks.join(' '),seen=new Set(),uniq=p=>!seen.has(p.name)&&seen.add(p.name);let r=P.filter(p=>p.hay.includes(' '+ph));if(!r.length||ph.length<4)r=P.filter(p=>toks.every(t=>p.hay.includes(' '+t+(t.length<4?' ':''))));r=r.filter(uniq)
+    ;const sc=p=>(toks.some(t=>p.hn.includes(t))?2:0)+(toks.some(t=>norm(p.cats.map(k=>catOf(k).name+' '+catOf(k).title).join(' ')).includes(t))?1:0);r.sort((a,b)=>sc(b)-sc(a));
+  $('scount').textContent=r.length?(r.length+(r.length>1?' adresses':' adresse')):'';
+  $('sres').innerHTML=r.length?r.map(p=>`<button class="sr" data-i="${p.i}" style="--c:${catOf(p.cat).c}">${thumb(p)?`<img src="${esc(thumb(p))}" alt="" loading="lazy">`:'<span class="mi"></span>'}<span><b>${esc(p.name)}</b><small>${catOf(p.cat).name} · ${esc(p.where.split(',')[0])}${p.price?' · '+esc(p.price):''}</small></span></button>`).join('')
+    :`<p class="sempty">Rien pour « ${esc(q)} ». Essayez un plat (tortilla, pizza, churros), une envie (rooftop, brunch, danser) ou un quartier (Malasaña, La Latina).</p>`}
+function openSearch(t){$('so').hidden=false;document.body.style.overflow='hidden';const q=$('q');if(t!=null)q.value=t;search(q.value);setTimeout(()=>q.focus(),50)}
+function closeSearch(){hideLayer($('so'),()=>{document.body.style.overflow=''})}
+$('q').addEventListener('input',e=>search(e.target.value));
+$('q').addEventListener('keydown',e=>{if(e.key=='Enter')e.target.blur()});
+$('ssug').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=b.textContent;search(b.textContent)}});
+$('sres').addEventListener('click',e=>{const b=e.target.closest('.sr');if(b){$('q').blur();openPlace(+b.dataset.i)}});
+$('sclose').addEventListener('click',closeSearch);
+$('spill').addEventListener('click',()=>openSearch());
+document.addEventListener('click',e=>{if(e.target.closest('.srch'))openSearch()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('so').hidden&&$('sheet').hidden)closeSearch()},true);
+const ro=new ResizeObserver(()=>{if(!$('mapov').hidden)draw()});ro.observe(stage);
+}
+</script>
+</body>
+</html>
